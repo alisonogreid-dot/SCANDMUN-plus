@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCANDMUN 2026 — ECOSOC &amp; HRC Preparation Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2a44;
+    --navy-mid: #1b3a5c;
+    --slate: #2d4a6a;
+    --sky: #4a90c4;
+    --ice: #d6e8f5;
+    --ice-light: #eaf3fa;
+    --cream: #faf8f5;
+    --warm: #f5efe8;
+    --gold: #c8982c;
+    --gold-light: #f5ecd4;
+    --text: #1a1a1a;
+    --text-mid: #4a4a4a;
+    --text-light: #7a7a7a;
+    --success: #2d8a56;
+    --success-bg: #e8f5ee;
+    --border: #ddd;
+    --ecosoc-accent: #2a7a6a;
+    --ecosoc-bg: #e6f5f1;
+    --hrc-accent: #8a4a2d;
+    --hrc-bg: #f5ece6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* Header */
+  .site-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--slate) 100%);
+    color: white;
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(74,144,196,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .site-header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.3rem;
+    position: relative;
+  }
+  .site-header .subtitle {
+    font-size: 1.1rem;
+    opacity: 0.85;
+    font-weight: 400;
+    position: relative;
+  }
+  .site-header .badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 3px;
+    margin-bottom: 0.75rem;
+    position: relative;
+  }
+
+  /* Navigation */
+  .tab-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    background: white;
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 1rem 1.5rem;
+    border: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-light);
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s;
+  }
+  .tab-btn:hover { color: var(--navy); }
+  .tab-btn.active {
+    color: var(--navy);
+  }
+  .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--sky);
+    border-radius: 3px 3px 0 0;
+  }
+
+  /* Main content */
+  .main { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* Section headers */
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    color: var(--navy);
+    margin: 2rem 0 0.5rem;
+  }
+  .section-title:first-child { margin-top: 0; }
+  .section-desc {
+    color: var(--text-mid);
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .card {
+    background: white;
+    border-radius: 8px;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    transition: box-shadow 0.2s, transform 0.15s;
+  }
+  .card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+  .card-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+  .card-label.ecosoc { color: var(--ecosoc-accent); }
+  .card-label.hrc { color: var(--hrc-accent); }
+  .card-label.general { color: var(--sky); }
+  .card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--navy);
+  }
+  .card p {
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    margin-bottom: 0.6rem;
+    line-height: 1.5;
+  }
+  .card a {
+    color: var(--sky);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .card a:hover { text-decoration: underline; }
+
+  /* Link lists */
+  .link-group {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .link-group-header {
+    background: var(--ice-light);
+    padding: 0.75rem 1.25rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--navy);
+    border-bottom: 1px solid var(--border);
+  }
+  .link-group-header.ecosoc-header { background: var(--ecosoc-bg); }
+  .link-group-header.hrc-header { background: var(--hrc-bg); }
+  .link-item {
+    display: flex;
+    align-items: center;
+    padding: 0.65rem 1.25rem;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.88rem;
+    gap: 0.75rem;
+  }
+  .link-item:last-child { border-bottom: none; }
+  .link-item .icon { font-size: 1rem; flex-shrink: 0; width: 20px; text-align: center; }
+  .link-item a {
+    color: var(--sky);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .link-item a:hover { text-decoration: underline; }
+  .link-item .tag {
+    margin-left: auto;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+  .tag-treaty { background: var(--gold-light); color: var(--gold); }
+  .tag-resolution { background: var(--ice); color: var(--sky); }
+  .tag-org { background: var(--success-bg); color: var(--success); }
+  .tag-tool { background: #f0e8f5; color: #7a4aad; }
+
+  /* Topic toggle within docs */
+  .topic-toggle {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .topic-btn {
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .topic-btn.active {
+    border-color: var(--sky);
+    background: var(--ice-light);
+    color: var(--navy);
+  }
+  .topic-section { display: none; }
+  .topic-section.active { display: block; }
+
+  /* Country cards */
+  .country-list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  @media (max-width: 640px) { .country-list-grid { grid-template-columns: 1fr; } }
+
+  .country-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.15s;
+  }
+  .country-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+  .country-card-header {
+    background: var(--navy);
+    color: white;
+    padding: 0.6rem 0.85rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+  .country-card-header .toggle-icon {
+    margin-left: auto;
+    font-size: 0.7rem;
+    opacity: 0.7;
+    transition: transform 0.2s;
+  }
+  .country-card.open .toggle-icon { transform: rotate(180deg); }
+  .country-card-body {
+    display: none;
+    padding: 0.75rem 0.85rem;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--text-mid);
+  }
+  .country-card.open .country-card-body { display: block; }
+  .country-card-body .official-name {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    font-style: italic;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .committee-badges {
+    margin-bottom: 0.5rem;
+  }
+  .committee-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    margin-right: 0.25rem;
+    margin-bottom: 0.25rem;
+  }
+  .badge-ecosoc { background: var(--ecosoc-bg); color: var(--ecosoc-accent); }
+  .badge-hrc { background: var(--hrc-bg); color: var(--hrc-accent); }
+
+  .position-label {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    margin-bottom: 0.35rem;
+    margin-right: 0.25rem;
+  }
+  .pos-pro-trade { background: #e8f5ee; color: #2d7a46; }
+  .pos-protectionist { background: #fde8e8; color: #b03030; }
+  .pos-mixed-trade { background: #fff4d6; color: #8a6d1b; }
+  .pos-reform { background: #e8f5ee; color: #2d7a46; }
+  .pos-challenged { background: #fde8e8; color: #b03030; }
+  .pos-moderate-prison { background: #fff4d6; color: #8a6d1b; }
+  .pos-pro-migrant { background: #e8f5ee; color: #2d7a46; }
+  .pos-restrictive-migrant { background: #fde8e8; color: #b03030; }
+  .pos-mixed-migrant { background: #fff4d6; color: #8a6d1b; }
+  .pos-pro-minority { background: #e8f5ee; color: #2d7a46; }
+  .pos-challenged-minority { background: #fde8e8; color: #b03030; }
+  .pos-mixed-minority { background: #ede8f5; color: #5a3d8a; }
+
+  .country-card-body .guiding-q {
+    background: var(--ice-light);
+    border-radius: 4px;
+    padding: 0.5rem 0.65rem;
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+  }
+  .guiding-q strong { color: var(--navy); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .topic-block {
+    margin-bottom: 0.65rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .topic-block:last-of-type { border-bottom: none; }
+  .topic-block-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.25rem;
+  }
+  .topic-block-title.ecosoc-title { color: var(--ecosoc-accent); }
+  .topic-block-title.hrc-title { color: var(--hrc-accent); }
+
+  /* Checklist */
+  .checklist {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .checklist-header {
+    background: var(--navy);
+    color: white;
+    padding: 0.85rem 1.25rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid #f0f0f0;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .check-item:hover { background: var(--ice-light); }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input[type="checkbox"] {
+    margin-top: 0.2rem;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--sky);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .check-item label { cursor: pointer; flex: 1; }
+  .check-label-main {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text);
+    display: block;
+  }
+  .check-label-sub {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    display: block;
+    margin-top: 0.15rem;
+  }
+  .check-item.checked .check-label-main {
+    text-decoration: line-through;
+    color: var(--text-light);
+  }
+
+  .placeholder-note {
+    background: var(--gold-light);
+    border-left: 4px solid var(--gold);
+    padding: 0.75rem 1rem;
+    font-size: 0.88rem;
+    margin-bottom: 1.5rem;
+    border-radius: 0 6px 6px 0;
+    color: var(--text-mid);
+  }
+
+  /* Committee indicator */
+  .committee-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    margin-bottom: 0.5rem;
+  }
+  .ci-ecosoc { background: var(--ecosoc-bg); color: var(--ecosoc-accent); }
+  .ci-hrc { background: var(--hrc-bg); color: var(--hrc-accent); }
+
+  /* Footer */
+  .site-footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-light);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 640px) {
+    .site-header h1 { font-size: 1.8rem; }
+    .tab-btn { padding: 0.75rem 0.75rem; font-size: 0.8rem; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="badge">Student Preparation Portal</div>
+  <h1>SCANDMUN 2026</h1>
+  <p class="subtitle">ECOSOC &amp; HRC &mdash; Delegate Preparation Hub</p>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" data-tab="ecosoc-docs">ECOSOC Documentation</button>
+  <button class="tab-btn" data-tab="hrc-docs">HRC Documentation</button>
+  <button class="tab-btn" data-tab="countries">Countries</button>
+  <button class="tab-btn" data-tab="checklist">Preparation</button>
+</nav>
+
+<main class="main">
+
+  <!-- ==================== ECOSOC DOCUMENTATION TAB ==================== -->
+  <div id="ecosoc-docs" class="tab-content active">
+
+    <h2 class="section-title">ECOSOC Documentation</h2>
+    <p class="section-desc">Key treaties, resolutions, and resources for the Economic and Social Council. Use the toggle below to filter by topic.</p>
+
+    <div class="topic-toggle" id="ecosocToggle">
+      <button class="topic-btn active" data-topic="all">All</button>
+      <button class="topic-btn" data-topic="et1">T1: Trade Barriers</button>
+      <button class="topic-btn" data-topic="et2">T2: Prison Conditions</button>
+    </div>
+
+    <!-- ECOSOC Topic Summaries -->
+    <div class="card-grid">
+      <div class="card" data-topics="et1">
+        <div class="card-label ecosoc">Topic 1</div>
+        <h3>The Question of Imposing Trade Barriers on Economies</h3>
+        <p>Examining how tariffs, quotas, embargoes, and other protectionist measures affect domestic industries, global supply chains, consumer prices, and developing economies. The debate balances national sovereignty with the benefits of free trade.</p>
+      </div>
+      <div class="card" data-topics="et2">
+        <div class="card-label ecosoc">Topic 2</div>
+        <h3>The Question of Maintaining Ethical Conditions in Prisons</h3>
+        <p>Addressing overcrowding, healthcare access, racial disparities, and rehabilitation vs. punishment. The debate focuses on how ethical standards can be upheld during incarceration while respecting state sovereignty and universal human rights.</p>
+      </div>
+    </div>
+
+    <!-- ECOSOC Treaties & Agreements -->
+    <div class="link-group">
+      <div class="link-group-header ecosoc-header">Treaties, Agreements &amp; Frameworks</div>
+      <div class="link-item" data-topics="et1">
+        <span class="icon">&#128220;</span>
+        <div><a href="https://www.wto.org/english/docs_e/legal_e/gatt47_e.htm" target="_blank">General Agreement on Tariffs and Trade (GATT)</a></div>
+        <span class="tag tag-treaty">Treaty</span>
+      </div>
+      <div class="link-item" data-topics="et1">
+        <span class="icon">&#128220;</span>
+        <div><a href="https://www.wto.org/english/tratop_e/tbt_e/tbt_e.htm" target="_blank">WTO Technical Barriers to Trade Agreement</a></div>
+        <span class="tag tag-treaty">Treaty</span>
+      </div>
+      <div class="link-item" data-topics="et1">
+        <span class="icon">&#128220;</span>
+        <div><a href="https://www.efta.int/sites/default/files/documents/legal-texts/eea/the-eea-agreement/Main%20Text%20of%20the%20Agreement/EEAagreement.pdf" target="_blank">Agreement on the European Economic Area (EEA)</a></div>
+        <span class="tag tag-treaty">Treaty</span>
+      </div>
+      <div class="link-item" data-topics="et1">
+        <span class="icon">&#128220;</span>
+        <div><a href="https://www.trade.gov/sites/default/files/2023-09/fulltext.pdf" target="_blank">United States-Mexico-Canada Agreement (USMCA)</a></div>
+        <span class="tag tag-treaty">Treaty</span>
+      </div>
+      <div class="link-item" data-topics="et2">
+        <span class="icon">&#128220;</span>
+        <div><a href="https://www.unodc.org/documents/justice-and-prison-reform/Nelson_Mandela_Rules-E-ebook.pdf" target="_blank">UN Standard Minimum Rules for the Treatment of Prisoners (Mandela Rules, 2015)</a></div>
+        <span class="tag tag-treaty">Treaty</span>
+      </div>
+      <div class="link-item" data-topics="et2">
+        <span class="icon">&#128220;</span>
+        <div><a href="https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-against-torture-and-other-cruel-inhuman-or-degrading" target="_blank">Convention Against Torture (CAT)</a></div>
+        <span class="tag tag-treaty">Treaty</span>
+      </div>
+      <div class="link-item" data-topics="et2">
+        <span class="icon">&#128220;</span>
+        <div><a href="https://www.un.org/en/about-us/universal-declaration-of-human-rights" target="_blank">Universal Declaration of Human Rights (UDHR)</a></div>
+        <span class="tag tag-treaty">Treaty</span>
+      </div>
+      <div class="link-item" data-topics="et2">
+        <span class="icon">&#128220;</span>
+        <div><a href="https://www.ohchr.org/en/instruments-mechanisms/instruments/international-covenant-civil-and-political-rights" target="_blank">International Covenant on Civil and Political Rights (ICCPR)</a></div>
+        <span class="tag tag-treaty">Treaty</span>
+      </div>
+    </div>
+
+    <!-- ECOSOC Resolutions -->
+    <div class="link-group">
+      <div class="link-group-header ecosoc-header">Relevant Resolutions</div>
+      <div class="link-item" data-topics="et1">
+        <span class="icon">&#128466;</span>
+        <div><a href="https://undocs.org/A/RES/79/195" target="_blank">A/RES/79/195</a> &mdash; Sustainable development, competition &amp; consumer protection in international trade</div>
+        <span class="tag tag-resolution">GA Res</span>
+      </div>
+      <div class="link-item" data-topics="et1">
+        <span class="icon">&#128466;</span>
+        <div><a href="https://undocs.org/A/RES/3281(XXIX)" target="_blank">GA Res 3281 (XXIX)</a> &mdash; Charter of Economic Rights and Duties of States</div>
+        <span class="tag tag-resolution">GA Res</span>
+      </div>
+      <div class="link-item" data-topics="et2">
+        <span class="icon">&#128466;</span>
+        <div><a href="https://undocs.org/A/RES/70/175" target="_blank">A/RES/70/175</a> &mdash; Adoption of the revised UN Standard Minimum Rules (Mandela Rules)</div>
+        <span class="tag tag-resolution">GA Res</span>
+      </div>
+      <div class="link-item" data-topics="et2">
+        <span class="icon">&#128466;</span>
+        <div><a href="https://undocs.org/A/RES/65/229" target="_blank">A/RES/65/229</a> &mdash; UN Rules for the Treatment of Women Prisoners (Bangkok Rules)</div>
+        <span class="tag tag-resolution">GA Res</span>
+      </div>
+    </div>
+
+    <!-- ECOSOC Organisations & Resources -->
+    <div class="link-group">
+      <div class="link-group-header ecosoc-header">Key Organisations &amp; Research Tools</div>
+      <div class="link-item" data-topics="et1">
+        <span class="icon">&#127760;</span>
+        <div><a href="https://www.wto.org/english/thewto_e/thewto_e.htm" target="_blank">World Trade Organization (WTO)</a></div>
+        <span class="tag tag-org">Org</span>
+      </div>
+      <div class="link-item" data-topics="et1">
+        <span class="icon">&#128200;</span>
+        <div><a href="https://www.wto.org/english/res_e/statis_e/statis_maps_e.htm" target="_blank">WTO Trade Maps &amp; National Trade Statistics</a></div>
+        <span class="tag tag-tool">Tool</span>
+      </div>
+      <div class="link-item" data-topics="et1">
+        <span class="icon">&#128218;</span>
+        <div><a href="https://www.wto.org/english/thewto_e/whatis_e/tif_e/fact2_e.htm" target="_blank">WTO Principles of the Trading System</a></div>
+        <span class="tag tag-tool">Tool</span>
+      </div>
+      <div class="link-item" data-topics="et2">
+        <span class="icon">&#127760;</span>
+        <div><a href="https://www.unodc.org/unodc/en/justice-and-prison-reform/index.html" target="_blank">UNODC &mdash; Justice and Prison Reform</a></div>
+        <span class="tag tag-org">Org</span>
+      </div>
+      <div class="link-item" data-topics="et2">
+        <span class="icon">&#128218;</span>
+        <div><a href="https://www.prisonstudies.org/" target="_blank">World Prison Brief &mdash; Prison Population Data</a></div>
+        <span class="tag tag-tool">Tool</span>
+      </div>
+      <div class="link-item" data-topics="et2">
+        <span class="icon">&#128226;</span>
+        <div><a href="https://www.amnesty.org" target="_blank">Amnesty International</a></div>
+        <span class="tag tag-org">Org</span>
+      </div>
+      <div class="link-item" data-topics="et1 et2">
+        <span class="icon">&#128218;</span>
+        <div><a href="https://digitallibrary.un.org/" target="_blank">UN Digital Library</a></div>
+        <span class="tag tag-tool">Tool</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HRC DOCUMENTATION TAB ==================== -->
+  <div id="hrc-docs" class="tab-content">
+
+    <h2 class="section-title">HRC Documentation</h2>
+    <p class="section-desc">Key treaties, resolutions, and resources for the Human Rights Council. Use the toggle below to filter by topic.</p>
+
+    <div class="topic-toggle" id="hrcToggle">
+      <button class="topic-btn active" data-topic="all">All</button>
+      <button class="topic-btn" data-topic="ht1">T1: Migrants in Transit</button>
+      <button class="topic-btn" data-topic="ht2">T2: Discrimination &amp; Minorities</button>
+    </div>
+
+    <!-- HRC Topic Summaries -->
+    <div class="card-grid">
+      <div class="card" data-topics="ht1">
+        <div class="card-label hrc">Topic 1</div>
+        <h3>The Question of Protecting the Human Rights of Migrants in Transit</h3>
+        <p>Addressing migrant deaths en route, externalisation policies, criminalisation of solidarity, and the specific dangers facing women and unaccompanied minors during transit. Focuses on balancing state border security with human rights obligations.</p>
+      </div>
+      <div class="card" data-topics="ht2">
+        <div class="card-label hrc">Topic 2</div>
+        <h3>The Question of Preventing Discrimination and Protecting Minorities</h3>
+        <p>Examining systemic discrimination based on race, ethnicity, gender, disability, age, and socioeconomic status. The debate explores institutional bias, enforcement gaps, and how to create tangible solutions against ableism, ageism, xenophobia, and racism.</p>
+      </div>
+    </div>
+
+    <!-- HRC Treaties -->
+    <div class="link-group">
+      <div class="link-group-header hrc-header">Treaties &amp; Conventions</div>
+      <div class="link-item" data-topics="ht1">
+        <span class="icon">&#128220;</span>
+        <div><a href="https://www.un.org/en/about-us/universal-declaration-of-human-rights" target="_blank">Universal Declaration of Human Rights (UDHR)</a> &mdash; Articles 13 &amp; 14</div>
+        <span class="tag tag-treaty">Treaty</span>
+      </div>
+      <div class="link-item" data-topics="ht1">
+        <span class="icon">&#128220;</span>
+        <div><a href="https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-relating-status-refugees" target="_blank">1951 Refugee Convention</a> &mdash; Non-refoulement (Article 33)</div>
+        <span class="tag tag-treaty">Treaty</span>
+      </div>
+      <div class="link-item" data-topics="ht1">
+        <span class="icon">&#128220;</span>
+        <div><a href="https://www.iom.int/resources/global-compact-safe-orderly-and-regular-migration-res-73-195" target="_blank">Global Compact for Safe, Orderly and Regular Migration (2018)</a></div>
+        <span class="tag tag-treaty">Treaty</span>
+      </div>
+      <div class="link-item" data-topics="ht2">
+        <span class="icon">&#128220;</span>
+        <div><a href="https://www.ohchr.org/en/instruments-mechanisms/instruments/international-convention-elimination-all-forms-racial" target="_blank">International Convention on the Elimination of All Forms of Racial Discrimination (ICERD)</a></div>
+        <span class="tag tag-treaty">Treaty</span>
+      </div>
+      <div class="link-item" data-topics="ht2">
+        <span class="icon">&#128220;</span>
+        <div><a href="https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-persons-disabilities" target="_blank">Convention on the Rights of Persons with Disabilities (CRPD)</a></div>
+        <span class="tag tag-treaty">Treaty</span>
+      </div>
+      <div class="link-item" data-topics="ht2">
+        <span class="icon">&#128220;</span>
+        <div><a href="https://www.ohchr.org/en/instruments-mechanisms/instruments/declaration-rights-persons-belonging-national-or-ethnic" target="_blank">UN Declaration on the Rights of Minorities (1992)</a></div>
+        <span class="tag tag-treaty">Treaty</span>
+      </div>
+    </div>
+
+    <!-- HRC Resolutions -->
+    <div class="link-group">
+      <div class="link-group-header hrc-header">Relevant Resolutions</div>
+      <div class="link-item" data-topics="ht1">
+        <span class="icon">&#128466;</span>
+        <div><a href="https://www.un.org/en/development/desa/population/migration/generalassembly/docs/globalcompact/A_RES_71_1.pdf" target="_blank">A/RES/71/1 (New York Declaration)</a> &mdash; Human rights of all refugees and migrants</div>
+        <span class="tag tag-resolution">GA Res</span>
+      </div>
+      <div class="link-item" data-topics="ht1">
+        <span class="icon">&#128466;</span>
+        <div><a href="https://undocs.org/A/HRC/RES/47/12" target="_blank">A/HRC/RES/47/12</a> &mdash; Human rights of migrants: return and reintegration</div>
+        <span class="tag tag-resolution">HRC Res</span>
+      </div>
+      <div class="link-item" data-topics="ht1">
+        <span class="icon">&#128466;</span>
+        <div><a href="https://docs.un.org/en/A/HRC/31/35" target="_blank">A/HRC/31/35 (Report)</a> &mdash; OHCHR report on migrants in large movements</div>
+        <span class="tag tag-resolution">Report</span>
+      </div>
+      <div class="link-item" data-topics="ht2">
+        <span class="icon">&#128466;</span>
+        <div><a href="https://undocs.org/A/RES/79/161" target="_blank">A/RES/79/161</a> &mdash; Elimination of racial discrimination and xenophobia</div>
+        <span class="tag tag-resolution">GA Res</span>
+      </div>
+      <div class="link-item" data-topics="ht2">
+        <span class="icon">&#128466;</span>
+        <div><a href="https://undocs.org/A/RES/75/309" target="_blank">A/RES/75/309</a> &mdash; Intercultural dialogue and prohibition of hate speech</div>
+        <span class="tag tag-resolution">GA Res</span>
+      </div>
+      <div class="link-item" data-topics="ht2">
+        <span class="icon">&#128466;</span>
+        <div><a href="https://undocs.org/A/RES/78/189" target="_blank">A/RES/78/189</a> &mdash; Human rights of indigenous peoples</div>
+        <span class="tag tag-resolution">GA Res</span>
+      </div>
+    </div>
+
+    <!-- HRC Organisations & Resources -->
+    <div class="link-group">
+      <div class="link-group-header hrc-header">Key Organisations &amp; Research Tools</div>
+      <div class="link-item" data-topics="ht1">
+        <span class="icon">&#127760;</span>
+        <div><a href="https://www.iom.int/" target="_blank">International Organization for Migration (IOM)</a></div>
+        <span class="tag tag-org">Org</span>
+      </div>
+      <div class="link-item" data-topics="ht1">
+        <span class="icon">&#128200;</span>
+        <div><a href="https://missingmigrants.iom.int/" target="_blank">IOM Missing Migrants Project</a> &mdash; Interactive map of migrant deaths</div>
+        <span class="tag tag-tool">Tool</span>
+      </div>
+      <div class="link-item" data-topics="ht1">
+        <span class="icon">&#127760;</span>
+        <div><a href="https://www.unhcr.org/" target="_blank">UNHCR &mdash; The UN Refugee Agency</a></div>
+        <span class="tag tag-org">Org</span>
+      </div>
+      <div class="link-item" data-topics="ht1">
+        <span class="icon">&#128218;</span>
+        <div><a href="https://www.ohchr.org/Documents/Issues/Migration/PrinciplesAndGuidelines.pdf" target="_blank">OHCHR Principles on Human Rights Protection of Migrants</a></div>
+        <span class="tag tag-tool">Tool</span>
+      </div>
+      <div class="link-item" data-topics="ht2">
+        <span class="icon">&#127760;</span>
+        <div><a href="https://www.ohchr.org" target="_blank">UN Office of the High Commissioner for Human Rights (OHCHR)</a></div>
+        <span class="tag tag-org">Org</span>
+      </div>
+      <div class="link-item" data-topics="ht2">
+        <span class="icon">&#128218;</span>
+        <div><a href="https://www.hrw.org/world-report/2025" target="_blank">Human Rights Watch World Report 2025</a></div>
+        <span class="tag tag-tool">Tool</span>
+      </div>
+      <div class="link-item" data-topics="ht1 ht2">
+        <span class="icon">&#128226;</span>
+        <div><a href="https://www.amnesty.org" target="_blank">Amnesty International</a></div>
+        <span class="tag tag-org">Org</span>
+      </div>
+      <div class="link-item" data-topics="ht1 ht2">
+        <span class="icon">&#128218;</span>
+        <div><a href="https://digitallibrary.un.org/" target="_blank">UN Digital Library</a></div>
+        <span class="tag tag-tool">Tool</span>
+      </div>
+      <div class="link-item" data-topics="ht1 ht2">
+        <span class="icon">&#128218;</span>
+        <div><a href="https://www.rightdocs.org" target="_blank">RightDocs &mdash; Check voting records on resolutions</a></div>
+        <span class="tag tag-tool">Tool</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== COUNTRIES TAB ==================== -->
+  <div id="countries" class="tab-content">
+    <h2 class="section-title">BISS Assigned Countries</h2>
+    <p class="section-desc">These are the BISS countries assigned to the ECOSOC and/or HRC committees. Click any country to expand its position summaries and guiding research questions. Countries may sit on one or both committees.</p>
+
+    <div class="placeholder-note">
+      <strong>Note:</strong> Position labels are broad starting points to help guide your research &mdash; not definitive positions. Always verify with your own research into national laws, voting records, and government statements.
+    </div>
+
+    <div class="country-list-grid" id="countryGrid"></div>
+
+    <h2 class="section-title">Country Research Guide</h2>
+    <p class="section-desc">Once you know your country, research these areas to build your country profile for ECOSOC and/or HRC.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-label general">Geography &amp; Culture</div>
+        <h3>Know Your Nation</h3>
+        <p>Official name, region, population, ethnic composition, languages, religion, and quality of life.</p>
+      </div>
+      <div class="card">
+        <div class="card-label general">Politics &amp; Government</div>
+        <h3>Political System</h3>
+        <p>Government type, key leaders, allies and adversaries, regional alliances, and relationship with the UN system.</p>
+      </div>
+      <div class="card">
+        <div class="card-label ecosoc">ECOSOC Focus</div>
+        <h3>Economic &amp; Social Profile</h3>
+        <p>GDP, major industries, trade agreements, prison population and conditions, and WTO membership status.</p>
+      </div>
+      <div class="card">
+        <div class="card-label hrc">HRC Focus</div>
+        <h3>Human Rights Record</h3>
+        <p>Migration patterns (origin/transit/destination), minority populations, anti-discrimination laws, and UPR (Universal Periodic Review) outcomes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PREPARATION TAB ==================== -->
+  <div id="checklist" class="tab-content">
+    <h2 class="section-title">Delegate Preparation Checklist</h2>
+    <p class="section-desc">Follow this checklist to ensure you are fully prepared for the ECOSOC and/or HRC committees at SCANDMUN 2026. Check off items as you complete them.</p>
+
+    <div class="checklist">
+      <div class="checklist-header">&#128214; Phase 1: Read &amp; Understand (Weeks 4&ndash;6 before)</div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>
+          <span class="check-label-main">Read your committee's Research Reports</span>
+          <span class="check-label-sub">ECOSOC: T1 Trade Barriers, T2 Prison Conditions &bull; HRC: T1 Migrants in Transit, T2 Discrimination &amp; Minorities</span>
+        </label>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>
+          <span class="check-label-main">Read the SCANDMUN Rules and Procedure</span>
+          <span class="check-label-sub">Focus on your committee's section: lobbying, debate, speeches, amendments, motions, and voting</span>
+        </label>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>
+          <span class="check-label-main">Read the sample resolution and clause writing guide</span>
+          <span class="check-label-sub">Understand the SMART framework, formatting rules, and committee-appropriate language</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="checklist">
+      <div class="checklist-header">&#127760; Phase 2: Research Your Country (Weeks 3&ndash;4 before)</div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>
+          <span class="check-label-main">Complete a Country Profile</span>
+          <span class="check-label-sub">Official name, geography, government, economy, culture &mdash; use the Country Research Guide</span>
+        </label>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>
+          <span class="check-label-main">Research your country's position on Topic 1</span>
+          <span class="check-label-sub">ECOSOC: national trade policies, WTO status, key trade agreements &bull; HRC: migration patterns, border policies, refoulement record</span>
+        </label>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>
+          <span class="check-label-main">Research your country's position on Topic 2</span>
+          <span class="check-label-sub">ECOSOC: prison population, conditions, Mandela Rules compliance &bull; HRC: anti-discrimination laws, minority protections, UPR findings</span>
+        </label>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>
+          <span class="check-label-main">Check your country's voting record on relevant resolutions</span>
+          <span class="check-label-sub">Use RightDocs and the UN Digital Library to find how your country voted</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="checklist">
+      <div class="checklist-header">&#128221; Phase 3: Draft Your Materials (Weeks 2&ndash;3 before)</div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>
+          <span class="check-label-main">Draft 3&ndash;5 preambulatory clauses for each topic</span>
+          <span class="check-label-sub">Reference relevant treaties, resolutions, and context. Each ends with a comma.</span>
+        </label>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>
+          <span class="check-label-main">Draft 3&ndash;5 operative clauses for each topic</span>
+          <span class="check-label-sub">Use SMART criteria: Specific, Measurable, Achievable, Relevant, Time-bound.</span>
+        </label>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>
+          <span class="check-label-main">Identify potential allies and blocs</span>
+          <span class="check-label-sub">Which countries share your position? Who might you lobby during unmoderated caucus?</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="checklist">
+      <div class="checklist-header">&#127908; Phase 4: Prepare to Speak (1 week before)</div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>
+          <span class="check-label-main">Write an opening speech for each topic</span>
+          <span class="check-label-sub">Use the Hook &rarr; Point &rarr; Call to Action structure. Keep to 1&ndash;2 minutes.</span>
+        </label>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>
+          <span class="check-label-main">Prepare 3&ndash;5 Points of Information to ask other delegates</span>
+          <span class="check-label-sub">Must be phrased as questions. Target countries with opposing or interesting positions.</span>
+        </label>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox">
+        <label>
+          <span class="check-label-main">Practice delivering your speech and responding to POIs</span>
+          <span class="check-label-sub">Time yourself, practise with a partner, and prepare for tough questions.</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  SCANDMUN 2026 &mdash; ECOSOC &amp; HRC Preparation Hub &mdash; BISS Delegations<br>
+  Built as a companion to the GA Preparation Hub
+</footer>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Topic filtering for ECOSOC docs
+  document.querySelectorAll('#ecosoc-docs .topic-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#ecosoc-docs .topic-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const topic = btn.dataset.topic;
+      document.querySelectorAll('#ecosoc-docs .link-item, #ecosoc-docs .card').forEach(item => {
+        if (topic === 'all' || !item.dataset.topics) {
+          item.style.display = '';
+        } else {
+          item.style.display = item.dataset.topics.includes(topic) ? '' : 'none';
+        }
+      });
+    });
+  });
+
+  // Topic filtering for HRC docs
+  document.querySelectorAll('#hrc-docs .topic-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#hrc-docs .topic-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const topic = btn.dataset.topic;
+      document.querySelectorAll('#hrc-docs .link-item, #hrc-docs .card').forEach(item => {
+        if (topic === 'all' || !item.dataset.topics) {
+          item.style.display = '';
+        } else {
+          item.style.display = item.dataset.topics.includes(topic) ? '' : 'none';
+        }
+      });
+    });
+  });
+
+  // Country data: [name, official, committees, ecosocT1Label, ecosocT1Class, ecosocT2Label, ecosocT2Class, hrcT1Label, hrcT1Class, hrcT2Label, hrcT2Class, summary, questions]
+  // committees: "ECOSOC", "HRC", or "ECOSOC, HRC"
+  const countryData = [
+    ["Angola", "Republic of Angola", "HRC",
+     "", "", "", "",
+     "Mixed", "pos-mixed-migrant", "Challenged", "pos-challenged-minority",
+     "Angola has experienced significant internal displacement and cross-border migration tied to its long civil war (1975\u20132002). It has faced criticism for mass deportations of Congolese migrants. Domestically, Angola has struggled with discrimination against indigenous San peoples and LGBTQ+ populations, though its 2019 penal code decriminalised same-sex relations.",
+     "How does Angola\u2019s history of civil war and displacement shape its approach to protecting migrants in transit? Given Angola\u2019s 2019 decriminalisation of same-sex relations, how might the delegate position Angola on broader anti-discrimination resolutions?"],
+
+    ["Bulgaria", "Republic of Bulgaria", "HRC",
+     "", "", "", "",
+     "Restrictive", "pos-restrictive-migrant", "Challenged", "pos-challenged-minority",
+     "Bulgaria sits on the EU\u2019s external border and has faced significant scrutiny for pushbacks of migrants at the Turkish border. The EU has funded border infrastructure in Bulgaria. Domestically, the Roma minority faces systemic discrimination in housing, education, and employment, and Bulgaria has been repeatedly criticised by EU human rights bodies.",
+     "How does Bulgaria balance its EU obligations on human rights with its restrictive border enforcement practices? What concrete steps has Bulgaria taken (or failed to take) to address discrimination against the Roma population?"],
+
+    ["Chile", "Republic of Chile", "HRC",
+     "", "", "", "",
+     "Pro-migrant", "pos-pro-migrant", "Pro-minority", "pos-pro-minority",
+     "Chile has become a major destination for migrants from Venezuela, Haiti, and Colombia in recent years. Its 2021 Migration Law attempted to regularise migration but also tightened entry requirements. Chile has strong constitutional protections against discrimination and passed an anti-discrimination law (Ley Zamudio) in 2012, though indigenous Mapuche communities still face marginalisation.",
+     "How does Chile\u2019s experience as a newer migration destination in South America inform its approach to transit protections? How might Chile\u2019s tensions with its Mapuche population complicate its stance on minority rights at the HRC?"],
+
+    ["Cyprus", "Republic of Cyprus", "HRC",
+     "", "", "", "",
+     "Mixed", "pos-mixed-migrant", "Mixed", "pos-mixed-minority",
+     "Cyprus has one of the highest per-capita asylum application rates in the EU and has struggled with reception capacity. The island\u2019s division between the Republic of Cyprus and the Turkish-controlled north creates unique migration dynamics. Cyprus has faced criticism for conditions in migrant reception centres and for the treatment of its Turkish Cypriot minority.",
+     "How does the division of Cyprus create unique challenges for migration policy? What tensions exist between Cyprus\u2019s EU membership obligations and its capacity to handle asylum seekers?"],
+
+    ["Czechia", "Czech Republic", "HRC",
+     "", "", "", "",
+     "Restrictive", "pos-restrictive-migrant", "Mixed", "pos-mixed-minority",
+     "Czechia has taken a generally sceptical stance toward EU migration quotas and has emphasised border security. It accepted significant numbers of Ukrainian refugees but has been less receptive to migration from other regions. The Roma minority faces persistent discrimination, and Czechia has been criticised for segregation in education.",
+     "How does Czechia\u2019s contrasting treatment of Ukrainian refugees vs. other migrant groups reveal about its migration policy? What has the EU said about Czechia\u2019s treatment of its Roma minority?"],
+
+    ["Dominican Republic", "Dominican Republic", "HRC",
+     "", "", "", "",
+     "Restrictive", "pos-restrictive-migrant", "Challenged", "pos-challenged-minority",
+     "The Dominican Republic has a complex relationship with neighbouring Haiti, including mass deportations of Haitian migrants and individuals of Haitian descent. A 2013 Constitutional Tribunal ruling effectively stripped citizenship from tens of thousands of Dominican-born people of Haitian descent. The country faces ongoing international criticism for racial discrimination.",
+     "How does the Dominican Republic\u2019s 2013 citizenship ruling relate to the HRC\u2019s mandate on preventing discrimination? As a Caribbean nation with significant migration flows, how would the delegate balance sovereignty arguments with human rights obligations?"],
+
+    ["Egypt", "Arab Republic of Egypt", "ECOSOC, HRC",
+     "Protectionist", "pos-protectionist", "Challenged", "pos-challenged",
+     "Mixed", "pos-mixed-migrant", "Challenged", "pos-challenged-minority",
+     "Egypt is Africa\u2019s third-largest economy with significant state involvement in industry and trade, using tariffs and subsidies to protect domestic sectors. Egypt hosts millions of refugees and migrants (from Sudan, Syria, Eritrea) but has been criticised for arbitrary detention and deportation. Its prison system faces severe overcrowding, and minority Coptic Christians have experienced discrimination and sectarian violence. Egypt has received EU externalisation payments to manage migration flows.",
+     "How does Egypt\u2019s role as both a transit and host country for migrants from Africa and the Middle East shape its HRC position? As a major WTO member with protectionist tendencies, how would Egypt approach trade barrier resolutions in ECOSOC?"],
+
+    ["Estonia", "Republic of Estonia", "HRC",
+     "", "", "", "",
+     "Pro-migrant", "pos-pro-migrant", "Mixed", "pos-mixed-minority",
+     "Estonia is an EU and NATO member with strong digital governance and rule of law commitments. It has a significant Russian-speaking minority (~25% of the population) whose integration and language rights have been a persistent political issue, especially since Russia\u2019s invasion of Ukraine. Estonia has generally supported EU migration frameworks.",
+     "How does Estonia\u2019s large Russian-speaking minority and the current geopolitical situation affect its stance on minority protection? What unique perspective does a small Baltic state bring to the HRC?"],
+
+    ["Ghana", "Republic of Ghana", "ECOSOC, HRC",
+     "Mixed", "pos-mixed-trade", "Moderate", "pos-moderate-prison",
+     "Pro-migrant", "pos-pro-migrant", "Pro-minority", "pos-pro-minority",
+     "Ghana is considered one of West Africa\u2019s most stable democracies and is a major advocate for African economic integration through the African Continental Free Trade Area (AfCFTA), headquartered in Accra. Ghana uses some trade protections for infant industries while pursuing regional free trade. Its prison system faces overcrowding and resource challenges but has undertaken reform efforts. Ghana has a strong record on migration (hosting ECOWAS free movement) and has championed anti-discrimination at the UN, though LGBTQ+ rights remain a domestic tension.",
+     "Ghana hosts the AfCFTA secretariat \u2014 how does this shape its ECOSOC position on trade barriers? How does Ghana balance its strong pan-African human rights advocacy with domestic restrictions on LGBTQ+ rights?"],
+
+    ["Iran", "Islamic Republic of Iran", "ECOSOC",
+     "Protectionist", "pos-protectionist", "Challenged", "pos-challenged",
+     "", "", "", "",
+     "Iran\u2019s economy is heavily shaped by international sanctions and state control over key industries, particularly oil and gas. Iran uses extensive trade barriers including import bans, high tariffs, and currency controls. Iran\u2019s prison system has been widely criticised by the UN and human rights organisations for overcrowding, political imprisonment, use of torture, and high execution rates including for drug offences.",
+     "How do international sanctions against Iran differ from trade barriers Iran imposes by choice \u2014 and how would the delegate navigate this distinction? What challenges does Iran face in implementing the Mandela Rules given international criticism of its prison conditions?"],
+
+    ["Kuwait", "State of Kuwait", "HRC",
+     "", "", "", "",
+     "Restrictive", "pos-restrictive-migrant", "Mixed", "pos-mixed-minority",
+     "Kuwait has a large migrant worker population (roughly 70% of residents are non-Kuwaiti) under the kafala sponsorship system, which ties workers\u2019 legal status to their employer. This system has been widely criticised for enabling exploitation. Kuwait also has a stateless Bidun minority (~100,000 people) who are denied citizenship and many basic rights.",
+     "How does Kuwait\u2019s kafala system relate to the HRC\u2019s focus on protecting migrants\u2019 human rights? What is the situation of Kuwait\u2019s Bidun stateless population and how does it connect to the discrimination debate?"],
+
+    ["Marshall Islands", "Republic of the Marshall Islands", "HRC",
+     "", "", "", "",
+     "Pro-migrant", "pos-pro-migrant", "Pro-minority", "pos-pro-minority",
+     "The Marshall Islands is a small Pacific island nation with a Compact of Free Association with the United States. Its population faces existential threats from climate change and rising sea levels, making the question of climate-induced displacement deeply personal. The Marshall Islands has been a vocal advocate for human rights at the UN and has championed the rights of displaced populations.",
+     "How does the Marshall Islands\u2019 experience with climate displacement give it a unique perspective on migration in the HRC? As one of the smallest UN member states, how can the Marshall Islands make its voice heard on discrimination?"],
+
+    ["Netherlands", "Kingdom of the Netherlands", "HRC",
+     "", "", "", "",
+     "Pro-migrant", "pos-pro-migrant", "Pro-minority", "pos-pro-minority",
+     "The Netherlands is a leading advocate for human rights, LGBTQ+ protections, and anti-discrimination at the UN. It has strong asylum systems but has also participated in EU-wide debates about migration management and has faced domestic controversy over migration centre conditions. The Netherlands has comprehensive anti-discrimination legislation and an active Equal Treatment Commission.",
+     "The Netherlands often leads on human rights resolutions \u2014 what makes it an effective coalition builder at the HRC? How does Dutch colonial history (Indonesia, Suriname, Caribbean) create responsibilities on discrimination and minority protection?"],
+
+    ["Nigeria", "Federal Republic of Nigeria", "ECOSOC",
+     "Protectionist", "pos-protectionist", "Challenged", "pos-challenged",
+     "", "", "", "",
+     "Nigeria is Africa\u2019s largest economy, heavily dependent on oil exports. It uses significant trade protections including import bans on items like rice and poultry to protect domestic agriculture, and has been cautious about the AfCFTA. Nigeria\u2019s prison system faces severe overcrowding (many inmates are pre-trial detainees), poor healthcare, and inadequate facilities. The country has pushed for special and differential treatment for developing nations in WTO negotiations.",
+     "How does Nigeria\u2019s use of import bans to protect domestic agriculture connect to the infant industries argument in the ECOSOC debate? What are the specific challenges Nigeria faces with pre-trial detention and how does this relate to the Mandela Rules?"],
+
+    ["Thailand", "Kingdom of Thailand", "HRC",
+     "", "", "", "",
+     "Mixed", "pos-mixed-migrant", "Mixed", "pos-mixed-minority",
+     "Thailand is both a destination and transit country for migrants from Myanmar, Cambodia, Laos, and beyond. It hosts significant refugee populations, particularly from Myanmar, but has not signed the 1951 Refugee Convention. Thailand\u2019s deep south has a Muslim Malay minority that has experienced discrimination and conflict. Migrant workers in Thailand\u2019s fishing and agriculture sectors have faced exploitation.",
+     "Thailand has not signed the 1951 Refugee Convention \u2014 how does this affect its position on migrant protection in the HRC? How does the situation of Myanmar refugees in Thailand connect to the broader debate on transit protection?"],
+
+    ["United Kingdom", "United Kingdom of Great Britain and Northern Ireland", "ECOSOC, HRC",
+     "Pro-trade", "pos-pro-trade", "Reform", "pos-reform",
+     "Mixed", "pos-mixed-migrant", "Pro-minority", "pos-pro-minority",
+     "Post-Brexit, the UK has pursued independent trade agreements and positions itself as a champion of free trade, though it also uses targeted tariffs and sanctions. The UK\u2019s prison system has faced criticism from inspectors for overcrowding, violence, and mental health failures, though it has strong institutional frameworks for oversight. On migration, the UK has pursued controversial policies (e.g. the Rwanda deportation plan) while maintaining a strong legal framework on anti-discrimination (Equality Act 2010) and minority protections.",
+     "How does the UK\u2019s post-Brexit trade policy compare to its EU-era approach, and what does this mean for its ECOSOC stance on trade barriers? How does the UK reconcile its strong domestic anti-discrimination law with its controversial migration policies like the Rwanda plan?"]
+  ];
+
+  const grid = document.getElementById('countryGrid');
+  if (grid) {
+    countryData.forEach(c => {
+      const [name, official, committees,
+             eT1Label, eT1Class, eT2Label, eT2Class,
+             hT1Label, hT1Class, hT2Label, hT2Class,
+             summary, questions] = c;
+
+      const card = document.createElement('div');
+      card.className = 'country-card';
+      card.onclick = function() { this.classList.toggle('open'); };
+
+      let badgesHTML = '';
+      if (committees.includes('ECOSOC')) badgesHTML += '<span class="committee-badge badge-ecosoc">ECOSOC</span>';
+      if (committees.includes('HRC')) badgesHTML += '<span class="committee-badge badge-hrc">HRC</span>';
+
+      let positionsHTML = '';
+
+      // ECOSOC positions
+      if (eT1Label) {
+        positionsHTML += `<div class="topic-block"><div class="topic-block-title ecosoc-title">ECOSOC T1 &mdash; Trade Barriers</div>`;
+        positionsHTML += `<span class="position-label ${eT1Class}">${eT1Label}</span></div>`;
+      }
+      if (eT2Label) {
+        positionsHTML += `<div class="topic-block"><div class="topic-block-title ecosoc-title">ECOSOC T2 &mdash; Prison Conditions</div>`;
+        positionsHTML += `<span class="position-label ${eT2Class}">${eT2Label}</span></div>`;
+      }
+
+      // HRC positions
+      if (hT1Label) {
+        positionsHTML += `<div class="topic-block"><div class="topic-block-title hrc-title">HRC T1 &mdash; Migrants in Transit</div>`;
+        positionsHTML += `<span class="position-label ${hT1Class}">${hT1Label}</span></div>`;
+      }
+      if (hT2Label) {
+        positionsHTML += `<div class="topic-block"><div class="topic-block-title hrc-title">HRC T2 &mdash; Discrimination</div>`;
+        positionsHTML += `<span class="position-label ${hT2Class}">${hT2Label}</span></div>`;
+      }
+
+      const qParts = questions.split('?').filter(q => q.trim()).map(q => q.trim() + '?');
+      const qHTML = qParts.map(q => `&bull; ${q}`).join('<br>');
+
+      card.innerHTML = `
+        <div class="country-card-header">
+          <span>${name}</span>
+          <span class="toggle-icon">&#9660;</span>
+        </div>
+        <div class="country-card-body">
+          <span class="official-name">${official}</span>
+          <div class="committee-badges">${badgesHTML}</div>
+          ${positionsHTML}
+          <p style="margin-top:0.4rem">${summary}</p>
+          <div class="guiding-q">
+            <strong>&#128269; Start your research here:</strong><br>
+            ${qHTML}
+          </div>
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+
+  // Checklist toggle
+  function toggleCheck(el) {
+    const cb = el.querySelector('input[type="checkbox"]');
+    cb.checked = !cb.checked;
+    el.classList.toggle('checked', cb.checked);
+  }
+</script>
+</body>
+</html>
